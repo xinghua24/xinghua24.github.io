@@ -26,11 +26,11 @@
 <meta property="og:site_name" content="Xing&#39;s Blog">
 <meta property="og:description" content="Learn the basic building blocks of an Amazon Virtual Private Cloud (VPC).">
 <meta property="og:locale" content="en_US">
-<meta property="article:published_time" content="2026-12-01T01:28:22.000Z">
-<meta property="article:modified_time" content="2026-12-01T01:28:22.000Z">
+<meta property="article:published_time" content="2026-11-30T15:28:22.000Z">
+<meta property="article:modified_time" content="2026-11-30T15:28:22.000Z">
 <meta property="article:author" content="Xinghua Zhang">
 <meta property="article:tag" content="AWS">
-<meta property="article:tag" content="VPC">
+<meta property="article:tag" content="Concepts">
 <meta name="twitter:card" content="summary">
 
 
@@ -158,18 +158,18 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">283</span>
+          <span class="site-state-item-count">285</span>
           <span class="site-state-item-name">posts</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">27</span>
+        <span class="site-state-item-count">28</span>
         <span class="site-state-item-name">categories</span></a>
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">34</span>
+        <span class="site-state-item-count">35</span>
         <span class="site-state-item-name">tags</span></a>
       </div>
   </nav>
@@ -242,7 +242,7 @@
       </span>
       <span class="post-meta-item-text">Posted on</span>
 
-      <time title="Created: 2026-11-30 20:28:22" itemprop="dateCreated datePublished" datetime="2026-11-30T20:28:22-05:00">2026-11-30</time>
+      <time title="Created: 2026-11-30 10:28:22" itemprop="dateCreated datePublished" datetime="2026-11-30T10:28:22-05:00">2026-11-30</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -269,6 +269,7 @@
 
 <h1 id="What-Is-an-AWS-VPC"><a href="#What-Is-an-AWS-VPC" class="headerlink" title="What Is an AWS VPC?"></a>What Is an AWS VPC?</h1><p>An Amazon Virtual Private Cloud (VPC) is a logically isolated virtual network in AWS. It gives you control over IP address ranges, subnets, routing, internet access, and network security.</p>
 <p>A VPC exists in one AWS Region. Resources in the VPC, such as EC2 instances, database instances, and load balancers, communicate using private IP addresses.</p>
+<p>In this tutorial, we will explore the core concepts of AWS VPCs, including CIDR blocks, subnets, route tables. Also, we will cover internet gateways, NAT gateways, and other key networking components.</p>
 <h1 id="CIDR-Block"><a href="#CIDR-Block" class="headerlink" title="CIDR Block"></a>CIDR Block</h1><p>When you create a VPC, you assign an IPv4 CIDR block, such as <code>10.0.0.0/16</code>. This CIDR block defines the private IP addresses available inside the VPC.</p>
 <p>A <code>/16</code> network provides a large address range, while a <code>/24</code> network provides 256 total addresses in IPv4. AWS reserves five IP addresses in every subnet, so the usable address count is lower than the CIDR size.</p>
 <p>Choose CIDR ranges carefully. AWS requires VPC CIDR blocks to avoid conflicts when you plan to use VPC peering or another private network connection.</p>
@@ -357,7 +358,7 @@
     <footer class="post-footer">
           <div class="post-tags">
               <a href="/tags/AWS/" rel="tag"># AWS</a>
-              <a href="/tags/VPC/" rel="tag"># VPC</a>
+              <a href="/tags/Concepts/" rel="tag"># Concepts</a>
           </div>
 
         

@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222"><meta name="generator" content="Hexo 6.1.0">
+
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.0.0/css/all.min.css" integrity="sha256-jTIdiMuX/e3DGJUGwl3pKSxuc6YOuqtJYkM0bGQESA4=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"example.com","root":"/","images":"/images","scheme":"Mist","darkmode":false,"version":"8.10.1","exturl":false,"sidebar":{"position":"right","display":"post","padding":18,"offset":12},"copycode":true,"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.xml","localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js"></script>
+
+    <meta name="description" content="Control inbound and outbound traffic to AWS resources by attaching security groups and defining least-privilege rules.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AWS Security Group">
+<meta property="og:url" content="http://example.com/AWS/AWS-Security-Group/index.html">
+<meta property="og:site_name" content="Xing&#39;s Blog">
+<meta property="og:description" content="Control inbound and outbound traffic to AWS resources by attaching security groups and defining least-privilege rules.">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-11-30T17:38:49.000Z">
+<meta property="article:modified_time" content="2026-11-30T17:38:49.000Z">
+<meta property="article:author" content="Xinghua Zhang">
+<meta property="article:tag" content="AWS">
+<meta property="article:tag" content="Security">
+<meta property="article:tag" content="VPC">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="http://example.com/AWS/AWS-Security-Group/">
+
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"http://example.com/AWS/AWS-Security-Group/","path":"AWS/AWS-Security-Group/","title":"AWS Security Group"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>AWS Security Group | Xing's Blog</title>
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">Xing's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu">
+        <li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories</a></li>
+        <li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>Search
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup"><div class="search-header">
+  <span class="search-icon">
+    <i class="fa fa-search"></i>
+  </span>
+  <div class="search-input-container">
+    <input autocomplete="off" autocapitalize="off" maxlength="80"
+           placeholder="Searching..." spellcheck="false"
+           type="search" class="search-input">
+  </div>
+  <span class="popup-btn-close" role="button">
+    <i class="fa fa-times-circle"></i>
+  </span>
+</div>
+<div class="search-result-container no-result">
+  <div class="search-result-icon">
+    <i class="fa fa-spinner fa-pulse fa-5x"></i>
+  </div>
+</div>
+
+    </div>
+  </div>
+
+</div>
+        
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#What-Is-an-AWS-Security-Group"><span class="nav-number">1.</span> <span class="nav-text">What Is an AWS Security Group?</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Security-Group-Characteristics"><span class="nav-number">2.</span> <span class="nav-text">Security Group Characteristics</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Default-Security-Group-Behavior"><span class="nav-number">3.</span> <span class="nav-text">Default Security Group Behavior</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Inbound-and-Outbound-Rules"><span class="nav-number">4.</span> <span class="nav-text">Inbound and Outbound Rules</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Example-Three-Tier-Architecture"><span class="nav-number">5.</span> <span class="nav-text">Example: Three-Tier Architecture</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Security-Groups-and-Network-ACLs"><span class="nav-number">6.</span> <span class="nav-text">Security Groups and Network ACLs</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Creating-a-Security-Group-with-the-AWS-CLI"><span class="nav-number">7.</span> <span class="nav-text">Creating a Security Group with the AWS CLI</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Referencing-Security-Groups"><span class="nav-number">8.</span> <span class="nav-text">Referencing Security Groups</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Common-Security-Mistakes"><span class="nav-number">9.</span> <span class="nav-text">Common Security Mistakes</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Least-Privilege-Recommendations"><span class="nav-number">10.</span> <span class="nav-text">Least-Privilege Recommendations</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Troubleshooting-Connectivity"><span class="nav-number">11.</span> <span class="nav-text">Troubleshooting Connectivity</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Security-Group-Checklist"><span class="nav-number">12.</span> <span class="nav-text">Security Group Checklist</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Reference"><span class="nav-number">13.</span> <span class="nav-text">Reference</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author site-overview-item animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Xinghua Zhang</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap site-overview-item animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">285</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">28</span>
+        <span class="site-state-item-name">categories</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">35</span>
+        <span class="site-state-item-name">tags</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author site-overview-item animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/xinghua24" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;xinghua24" rel="noopener" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+  </div>
+
+
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="sidebar-dimmer"></div>
+
+
+    </header>
+
+    
+  <div class="back-to-top" role="button" aria-label="Back to top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
+    <link itemprop="mainEntityOfPage" href="http://example.com/AWS/AWS-Security-Group/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Xinghua Zhang">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Xing's Blog">
+      <meta itemprop="description" content="">
+    </span>
+    
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="AWS Security Group | Xing's Blog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          AWS Security Group
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+
+      <time title="Created: 2026-11-30 12:38:49" itemprop="dateCreated datePublished" datetime="2026-11-30T12:38:49-05:00">2026-11-30</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">In</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/AWS/" itemprop="url" rel="index"><span itemprop="name">AWS</span></a>
+        </span>
+          , 
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/AWS/Security/" itemprop="url" rel="index"><span itemprop="name">Security</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+        <p>Control inbound and outbound traffic to AWS resources by attaching security groups and defining least-privilege rules.</p>
+<span id="more"></span>
+
+<h1 id="What-Is-an-AWS-Security-Group"><a href="#What-Is-an-AWS-Security-Group" class="headerlink" title="What Is an AWS Security Group?"></a>What Is an AWS Security Group?</h1><p>An AWS security group acts as a virtual firewall for an AWS resource that has a network interface, such as an EC2 instance, Elastic Load Balancing load balancer, RDS database, or Lambda function configured for a VPC.</p>
+<p>Security groups control traffic associated with the resource’s elastic network interfaces. They do not filter traffic at the subnet boundary. A resource can be associated with one or more security groups, and every network interface can have multiple security groups.</p>
+<p>A security group belongs to one VPC. When an instance is launched with a security group, AWS applies that security group to the instance’s network interfaces.</p>
+<h1 id="Security-Group-Characteristics"><a href="#Security-Group-Characteristics" class="headerlink" title="Security Group Characteristics"></a>Security Group Characteristics</h1><p>Security groups have several important properties:</p>
+<ul>
+<li><strong>Stateful:</strong> If inbound traffic is allowed, the corresponding response traffic is allowed automatically. An outbound rule is not required for the response.</li>
+<li><strong>Allow rules only:</strong> Security groups do not support explicit deny rules. Traffic is denied unless a rule allows it.</li>
+<li><strong>All rules are evaluated:</strong> AWS does not use the first-match behavior of a traditional firewall. If any applicable rule allows traffic, the traffic is allowed.</li>
+<li><strong>Inbound rules are separate from outbound rules:</strong> The source of an inbound rule and the destination of an outbound rule must be defined explicitly.</li>
+<li><strong>Changes apply immediately:</strong> Rule changes affect new and existing connections as soon as AWS processes them.</li>
+<li><strong>Resource and network-interface association:</strong> The same security group can be reused by multiple resources.</li>
+</ul>
+<h1 id="Default-Security-Group-Behavior"><a href="#Default-Security-Group-Behavior" class="headerlink" title="Default Security Group Behavior"></a>Default Security Group Behavior</h1><p>A default security group in a VPC has an inbound rule that allows traffic from other resources associated with the same security group. It also has outbound rules that allow all traffic.</p>
+<p>Custom security groups have no inbound rules when created. They have an outbound rule that allows all traffic if you keep the default outbound rule, but you can remove it and add specific destinations.</p>
+<p>Common behavior:</p>
+<table>
+<thead>
+<tr>
+<th>Security group type</th>
+<th>Inbound traffic</th>
+<th>Outbound traffic</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Default group</td>
+<td>Allows traffic from the same default security group</td>
+<td>Allows all traffic</td>
+</tr>
+<tr>
+<td>Custom group</td>
+<td>Denied until an inbound allow rule is added</td>
+<td>Allows all traffic until the default outbound rule is removed</td>
+</tr>
+</tbody></table>
+<p>Do not use the default security group for every workload. Create a separate security group for each tier or access pattern.</p>
+<h1 id="Inbound-and-Outbound-Rules"><a href="#Inbound-and-Outbound-Rules" class="headerlink" title="Inbound and Outbound Rules"></a>Inbound and Outbound Rules</h1><p>Each rule specifies:</p>
+<ul>
+<li>A protocol, such as TCP or UDP</li>
+<li>A port or port range</li>
+<li>A source for inbound rules</li>
+<li>A destination for outbound rules</li>
+<li>An optional description</li>
+</ul>
+<p>The source or destination can be an IPv4 CIDR block, an IPv6 CIDR block, a prefix list, or another security group.</p>
+<p>For example:</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Protocol</th>
+<th>Port</th>
+<th>Source</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Inbound</td>
+<td>TCP</td>
+<td>22</td>
+<td><code>203.0.113.10/32</code></td>
+<td>SSH from one administrator address</td>
+</tr>
+<tr>
+<td>Inbound</td>
+<td>TCP</td>
+<td>443</td>
+<td><code>0.0.0.0/0</code></td>
+<td>Public HTTPS traffic</td>
+</tr>
+<tr>
+<td>Inbound</td>
+<td>TCP</td>
+<td>5432</td>
+<td><code>sg-app-0123456789abcdef0</code></td>
+<td>PostgreSQL from application instances</td>
+</tr>
+<tr>
+<td>Outbound</td>
+<td>TCP</td>
+<td>443</td>
+<td><code>0.0.0.0/0</code></td>
+<td>HTTPS internet access</td>
+</tr>
+</tbody></table>
+<p>Prefer security groups as sources instead of private CIDR ranges when a set of resources should communicate. This allows resources to change addresses without requiring a rule update.</p>
+<h1 id="Example-Three-Tier-Architecture"><a href="#Example-Three-Tier-Architecture" class="headerlink" title="Example: Three-Tier Architecture"></a>Example: Three-Tier Architecture</h1><p>Consider an application with a load balancer, application servers, and a database:</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">Internet</span><br><span class="line">   |</span><br><span class="line">[web-sg]</span><br><span class="line">ALB, port 443</span><br><span class="line">   |</span><br><span class="line">[app-sg]</span><br><span class="line">Application, port 8080</span><br><span class="line">   |</span><br><span class="line">[db-sg]</span><br><span class="line">Database, port 5432</span><br></pre></td></tr></table></figure>
+
+<p>The recommended rules are:</p>
+<ul>
+<li><code>web-sg</code>: allow inbound TCP 443 from <code>0.0.0.0/0</code> and <code>::/0</code>.</li>
+<li><code>app-sg</code>: allow inbound TCP 8080 from <code>web-sg</code>.</li>
+<li><code>db-sg</code>: allow inbound TCP 5432 from <code>app-sg</code>.</li>
+</ul>
+<p>Use separate security groups for each tier. The database should not accept traffic directly from the internet or from a broad VPC CIDR block.</p>
+<h1 id="Security-Groups-and-Network-ACLs"><a href="#Security-Groups-and-Network-ACLs" class="headerlink" title="Security Groups and Network ACLs"></a>Security Groups and Network ACLs</h1><p>Security groups and network ACLs provide two layers of network filtering:</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Security group</th>
+<th>Network ACL</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Level</td>
+<td>Network interface or resource</td>
+<td>Subnet</td>
+</tr>
+<tr>
+<td>Rule type</td>
+<td>Allow only</td>
+<td>Allow and deny</td>
+</tr>
+<tr>
+<td>State</td>
+<td>Stateful</td>
+<td>Stateless</td>
+</tr>
+<tr>
+<td>Rule evaluation</td>
+<td>Any matching allow rule permits traffic</td>
+<td>Rules are evaluated in numerical order</td>
+</tr>
+<tr>
+<td>Typical use</td>
+<td>Application-level resource access</td>
+<td>Subnet boundary and network-wide restrictions</td>
+</tr>
+</tbody></table>
+<p>A network ACL applies to traffic entering or leaving a subnet. It is stateless, so a matching inbound and outbound rule is required. Security groups remain stateful even if the subnet ACL is used.</p>
+<p>For most EC2 application designs, security groups are the primary control. Network ACLs can add a coarse subnet-level deny or allow policy, but the two controls must be considered together.</p>
+<h1 id="Creating-a-Security-Group-with-the-AWS-CLI"><a href="#Creating-a-Security-Group-with-the-AWS-CLI" class="headerlink" title="Creating a Security Group with the AWS CLI"></a>Creating a Security Group with the AWS CLI</h1><p>Create a security group and add rules:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># Create a security group for an application</span></span><br><span class="line">aws ec2 create-security-group \</span><br><span class="line">  --group-name app-sg \</span><br><span class="line">  --description <span class="string">&quot;Application server security group&quot;</span> \</span><br><span class="line">  --vpc-id vpc-0123456789abcdef0</span><br><span class="line"></span><br><span class="line"><span class="comment"># Allow HTTPS from a load balancer security group</span></span><br><span class="line">aws ec2 authorize-security-group-ingress \</span><br><span class="line">  --group-id sg-0123456789abcdef0 \</span><br><span class="line">  --protocol tcp \</span><br><span class="line">  --port 443 \</span><br><span class="line">  --source-group sg-0fedcba9876543210</span><br><span class="line"></span><br><span class="line"><span class="comment"># Allow DNS over TCP to the VPC resolver</span></span><br><span class="line">aws ec2 authorize-security-group-egress \</span><br><span class="line">  --group-id sg-0123456789abcdef0 \</span><br><span class="line">  --ip-permissions <span class="string">&#x27;IpProtocol=tcp,FromPort=53,ToPort=53,IpRanges=[&#123;CidrIp=10.0.0.2/32,Description=&quot;VPC DNS resolver&quot;&#125;]&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<p>When using the AWS CLI, <code>--source-group</code> identifies another security group. Use <code>--cidr</code> or <code>IpRanges</code> for a CIDR source or destination. Some AWS resources accept a security group as an attached network interface setting or as a parameter in their own API.</p>
+<h1 id="Referencing-Security-Groups"><a href="#Referencing-Security-Groups" class="headerlink" title="Referencing Security Groups"></a>Referencing Security Groups</h1><p>A rule can reference a security group instead of a fixed IP address. AWS permits the traffic when the network interface matches the referenced security group.</p>
+<p>This is useful for:</p>
+<ul>
+<li>Allowing application instances to reach a database security group.</li>
+<li>Allowing a load balancer security group to reach application instances.</li>
+<li>Allowing resources in approved AWS services to reach an application.</li>
+<li>Simplifying changes when instances are replaced or scale across private addresses.</li>
+</ul>
+<p>Rules that reference security groups do not need to include private IP addresses or subnet CIDRs. Confirm Region, account, and VPC peering or transit configuration requirements before using cross-account or cross-network security group references.</p>
+<h1 id="Common-Security-Mistakes"><a href="#Common-Security-Mistakes" class="headerlink" title="Common Security Mistakes"></a>Common Security Mistakes</h1><p>Avoid these configurations:</p>
+<ul>
+<li>Opening SSH or RDP to <code>0.0.0.0/0</code>.</li>
+<li>Using a database security group source that is a broad VPC CIDR.</li>
+<li>Leaving unused inbound rules after a migration or access change.</li>
+<li>Attaching a single security group to every resource tier.</li>
+<li>Replacing least-privilege outbound controls with an overly broad rule everywhere.</li>
+<li>Assuming a security group is an explicit deny list.</li>
+<li>Checking only the instance’s rules while forgetting the destination security group.</li>
+</ul>
+<p>Security groups must allow traffic in both relevant directions. Because security groups are stateful, a response is allowed automatically for a permitted connection, but the original inbound or outbound request must have an applicable allow rule.</p>
+<h1 id="Least-Privilege-Recommendations"><a href="#Least-Privilege-Recommendations" class="headerlink" title="Least-Privilege Recommendations"></a>Least-Privilege Recommendations</h1><ul>
+<li>Give every workload its own security group or a small set of purpose-specific groups.</li>
+<li>Use individual addresses or CIDR ranges for administrative access.</li>
+<li>Use <code>sg-*</code> references for workload-to-workload communication.</li>
+<li>Open only the application protocol and required ports.</li>
+<li>Restrict outbound traffic when the environment or compliance policy requires it.</li>
+<li>Add descriptions to rules so their owner and purpose are clear.</li>
+<li>Review rules regularly and remove obsolete groups and rules.</li>
+<li>Use AWS Organizations, AWS Config, and IAM to enforce approved network configurations.</li>
+<li>Combine security groups with route tables, network ACLs, identity controls, encryption, and host-based protections.</li>
+</ul>
+<h1 id="Troubleshooting-Connectivity"><a href="#Troubleshooting-Connectivity" class="headerlink" title="Troubleshooting Connectivity"></a>Troubleshooting Connectivity</h1><p>When a connection fails, verify the path in the following order:</p>
+<ol>
+<li>Confirm the source resource can resolve and route to the destination address.</li>
+<li>Confirm the destination subnet route table and network ACL allow the traffic.</li>
+<li>Confirm the destination security group allows the destination port and protocol from the source.</li>
+<li>Confirm the source security group allows outbound traffic for the destination port and protocol.</li>
+<li>Confirm the destination process is listening on the expected port.</li>
+<li>Confirm DNS resolves to a reachable private or public address.</li>
+<li>Check VPC endpoints, NAT gateways, internet gateways, or network appliances when the path crosses network boundaries.</li>
+<li>Review VPC Flow Logs for accepted or rejected traffic.</li>
+</ol>
+<p>Useful CLI checks include:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># Show the rules for one security group</span></span><br><span class="line">aws ec2 describe-security-groups \</span><br><span class="line">  --group-id sg-0123456789abcdef0</span><br><span class="line"></span><br><span class="line"><span class="comment"># Find security groups used by network interfaces</span></span><br><span class="line">aws ec2 describe-network-interfaces \</span><br><span class="line">  --filters Name=group-id,Values=sg-0123456789abcdef0</span><br><span class="line"></span><br><span class="line"><span class="comment"># Show current routes for a route table</span></span><br><span class="line">aws ec2 describe-route-tables \</span><br><span class="line">  --route-table-ids rtb-0123456789abcdef0</span><br></pre></td></tr></table></figure>
+
+<p>If Flow Logs show <code>REJECT</code> on the source or destination network interface, inspect the corresponding security group and network ACL. Remember that security group changes are not always the cause: route, DNS, service binding, or application errors can produce the same connection timeout.</p>
+<h1 id="Security-Group-Checklist"><a href="#Security-Group-Checklist" class="headerlink" title="Security Group Checklist"></a>Security Group Checklist</h1><p>Before deploying a workload:</p>
+<ol>
+<li>Create purpose-specific security groups.</li>
+<li>Remove unnecessary default inbound and outbound rules.</li>
+<li>Use narrow IPv4 or IPv6 source and destination ranges.</li>
+<li>Reference security groups for approved workload-to-workload communication.</li>
+<li>Restrict administrative ports to approved addresses or management networks.</li>
+<li>Document every rule with a description.</li>
+<li>Review network ACL interactions.</li>
+<li>Enable monitoring and VPC Flow Logs where appropriate.</li>
+<li>Test inbound, outbound, and cross-tier connectivity.</li>
+<li>Periodically audit for unused rules and groups.</li>
+</ol>
+<h1 id="Reference"><a href="#Reference" class="headerlink" title="Reference"></a>Reference</h1><ul>
+<li><a target="_blank" rel="noopener" href="https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html">AWS Documentation - Security groups for your VPC</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html">AWS Documentation - Security group rules</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html">AWS Documentation - Control traffic to your resources using security groups</a></li>
+</ul>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/AWS/" rel="tag"># AWS</a>
+              <a href="/tags/Security/" rel="tag"># Security</a>
+              <a href="/tags/VPC/" rel="tag"># VPC</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/AWS/AWS-VPC-Peering/" rel="prev" title="AWS VPC Peering">
+                  <i class="fa fa-chevron-left"></i> AWS VPC Peering
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/AWS/AWS-IAM-Basics/" rel="next" title="AWS IAM Basics">
+                  AWS IAM Basics <i class="fa fa-chevron-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+
+<div class="copyright">
+  &copy; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-coffee"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">Xinghua Zhang</span>
+</div>
+  <div class="powered-by">Powered by <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous"></script>
+<script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script>
+
+  
+<script src="https://cdn.jsdelivr.net/npm/hexo-generator-searchdb@1.4.0/dist/search.js" integrity="sha256-vXZMYLEqsROAXkEw93GGIvaB2ab+QW6w3+1ahD9nXXA=" crossorigin="anonymous"></script>
+<script src="/js/third-party/search/local-search.js"></script>
+
+
+
+
+
+  
+
+
+
+
+
+</body>
+</html>

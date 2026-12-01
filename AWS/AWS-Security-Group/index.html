@@ -146,7 +146,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#What-Is-an-AWS-Security-Group"><span class="nav-number">1.</span> <span class="nav-text">What Is an AWS Security Group?</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Security-Group-Characteristics"><span class="nav-number">2.</span> <span class="nav-text">Security Group Characteristics</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Default-Security-Group-Behavior"><span class="nav-number">3.</span> <span class="nav-text">Default Security Group Behavior</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Inbound-and-Outbound-Rules"><span class="nav-number">4.</span> <span class="nav-text">Inbound and Outbound Rules</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Example-Three-Tier-Architecture"><span class="nav-number">5.</span> <span class="nav-text">Example: Three-Tier Architecture</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Security-Groups-and-Network-ACLs"><span class="nav-number">6.</span> <span class="nav-text">Security Groups and Network ACLs</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Creating-a-Security-Group-with-the-AWS-CLI"><span class="nav-number">7.</span> <span class="nav-text">Creating a Security Group with the AWS CLI</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Referencing-Security-Groups"><span class="nav-number">8.</span> <span class="nav-text">Referencing Security Groups</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Common-Security-Mistakes"><span class="nav-number">9.</span> <span class="nav-text">Common Security Mistakes</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Least-Privilege-Recommendations"><span class="nav-number">10.</span> <span class="nav-text">Least-Privilege Recommendations</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Troubleshooting-Connectivity"><span class="nav-number">11.</span> <span class="nav-text">Troubleshooting Connectivity</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Security-Group-Checklist"><span class="nav-number">12.</span> <span class="nav-text">Security Group Checklist</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Reference"><span class="nav-number">13.</span> <span class="nav-text">Reference</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#What-Is-an-AWS-Security-Group"><span class="nav-number">1.</span> <span class="nav-text">What Is an AWS Security Group?</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Security-Group-Characteristics"><span class="nav-number">2.</span> <span class="nav-text">Security Group Characteristics</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Default-Security-Group-Behavior"><span class="nav-number">3.</span> <span class="nav-text">Default Security Group Behavior</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Inbound-and-Outbound-Rules"><span class="nav-number">4.</span> <span class="nav-text">Inbound and Outbound Rules</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Example-Three-Tier-Architecture"><span class="nav-number">5.</span> <span class="nav-text">Example: Three-Tier Architecture</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Security-Groups-and-Network-ACLs"><span class="nav-number">6.</span> <span class="nav-text">Security Groups and Network ACLs</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Security-Groups-and-Route-Tables"><span class="nav-number">7.</span> <span class="nav-text">Security Groups and Route Tables</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Creating-a-Security-Group-with-the-AWS-CLI"><span class="nav-number">8.</span> <span class="nav-text">Creating a Security Group with the AWS CLI</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Referencing-Security-Groups"><span class="nav-number">9.</span> <span class="nav-text">Referencing Security Groups</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Common-Security-Mistakes"><span class="nav-number">10.</span> <span class="nav-text">Common Security Mistakes</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Least-Privilege-Recommendations"><span class="nav-number">11.</span> <span class="nav-text">Least-Privilege Recommendations</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Troubleshooting-Connectivity"><span class="nav-number">12.</span> <span class="nav-text">Troubleshooting Connectivity</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Security-Group-Checklist"><span class="nav-number">13.</span> <span class="nav-text">Security Group Checklist</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Reference"><span class="nav-number">14.</span> <span class="nav-text">Reference</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -404,6 +404,36 @@
 </tbody></table>
 <p>A network ACL applies to traffic entering or leaving a subnet. It is stateless, so a matching inbound and outbound rule is required. Security groups remain stateful even if the subnet ACL is used.</p>
 <p>For most EC2 application designs, security groups are the primary control. Network ACLs can add a coarse subnet-level deny or allow policy, but the two controls must be considered together.</p>
+<h1 id="Security-Groups-and-Route-Tables"><a href="#Security-Groups-and-Route-Tables" class="headerlink" title="Security Groups and Route Tables"></a>Security Groups and Route Tables</h1><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Security group</th>
+<th>Route table</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Purpose</td>
+<td>Controls whether traffic is allowed</td>
+<td>Determines where traffic is sent</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>Network interface or resource</td>
+<td>Subnet</td>
+</tr>
+<tr>
+<td>Rules</td>
+<td>Stateful inbound and outbound allow rules</td>
+<td>Destination CIDR and next-hop target</td>
+</tr>
+<tr>
+<td>Effect</td>
+<td>Permits or blocks traffic</td>
+<td>Provides or prevents a network path</td>
+</tr>
+</tbody></table>
+<p>A route table and a security group serve different purposes. For example, a <code>0.0.0.0/0</code> route to an internet gateway provides internet routing, but the resource still needs a public IP address, appropriate network ACL rules, and a security group that allows the traffic.</p>
 <h1 id="Creating-a-Security-Group-with-the-AWS-CLI"><a href="#Creating-a-Security-Group-with-the-AWS-CLI" class="headerlink" title="Creating a Security Group with the AWS CLI"></a>Creating a Security Group with the AWS CLI</h1><p>Create a security group and add rules:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># Create a security group for an application</span></span><br><span class="line">aws ec2 create-security-group \</span><br><span class="line">  --group-name app-sg \</span><br><span class="line">  --description <span class="string">&quot;Application server security group&quot;</span> \</span><br><span class="line">  --vpc-id vpc-0123456789abcdef0</span><br><span class="line"></span><br><span class="line"><span class="comment"># Allow HTTPS from a load balancer security group</span></span><br><span class="line">aws ec2 authorize-security-group-ingress \</span><br><span class="line">  --group-id sg-0123456789abcdef0 \</span><br><span class="line">  --protocol tcp \</span><br><span class="line">  --port 443 \</span><br><span class="line">  --source-group sg-0fedcba9876543210</span><br><span class="line"></span><br><span class="line"><span class="comment"># Allow DNS over TCP to the VPC resolver</span></span><br><span class="line">aws ec2 authorize-security-group-egress \</span><br><span class="line">  --group-id sg-0123456789abcdef0 \</span><br><span class="line">  --ip-permissions <span class="string">&#x27;IpProtocol=tcp,FromPort=53,ToPort=53,IpRanges=[&#123;CidrIp=10.0.0.2/32,Description=&quot;VPC DNS resolver&quot;&#125;]&#x27;</span></span><br></pre></td></tr></table></figure>
 
@@ -471,6 +501,7 @@
 <li><a target="_blank" rel="noopener" href="https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html">AWS Documentation - Security groups for your VPC</a></li>
 <li><a target="_blank" rel="noopener" href="https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html">AWS Documentation - Security group rules</a></li>
 <li><a target="_blank" rel="noopener" href="https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html">AWS Documentation - Control traffic to your resources using security groups</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html">AWS Documentation - Route tables for your VPC</a></li>
 </ul>
 
     </div>

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222"><meta name="generator" content="Hexo 6.1.0">
+
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.0.0/css/all.min.css" integrity="sha256-jTIdiMuX/e3DGJUGwl3pKSxuc6YOuqtJYkM0bGQESA4=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"example.com","root":"/","images":"/images","scheme":"Mist","darkmode":false,"version":"8.10.1","exturl":false,"sidebar":{"position":"right","display":"post","padding":18,"offset":12},"copycode":true,"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.xml","localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js"></script>
+
+    <meta name="description" content="Use AWS VPC peering to establish private connectivity between VPCs through the AWS network.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AWS VPC Peering">
+<meta property="og:url" content="http://example.com/AWS/AWS-VPC-Peering/index.html">
+<meta property="og:site_name" content="Xing&#39;s Blog">
+<meta property="og:description" content="Use AWS VPC peering to establish private connectivity between VPCs through the AWS network.">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-01T03:22:15.000Z">
+<meta property="article:modified_time" content="2026-12-01T03:22:15.000Z">
+<meta property="article:author" content="Xinghua Zhang">
+<meta property="article:tag" content="AWS">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="http://example.com/AWS/AWS-VPC-Peering/">
+
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"http://example.com/AWS/AWS-VPC-Peering/","path":"AWS/AWS-VPC-Peering/","title":"AWS VPC Peering"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>AWS VPC Peering | Xing's Blog</title>
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">Xing's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu">
+        <li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories</a></li>
+        <li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>Search
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup"><div class="search-header">
+  <span class="search-icon">
+    <i class="fa fa-search"></i>
+  </span>
+  <div class="search-input-container">
+    <input autocomplete="off" autocapitalize="off" maxlength="80"
+           placeholder="Searching..." spellcheck="false"
+           type="search" class="search-input">
+  </div>
+  <span class="popup-btn-close" role="button">
+    <i class="fa fa-times-circle"></i>
+  </span>
+</div>
+<div class="search-result-container no-result">
+  <div class="search-result-icon">
+    <i class="fa fa-spinner fa-pulse fa-5x"></i>
+  </div>
+</div>
+
+    </div>
+  </div>
+
+</div>
+        
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#What-Is-VPC-Peering"><span class="nav-number">1.</span> <span class="nav-text">What Is VPC Peering?</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Common-Use-Cases"><span class="nav-number">2.</span> <span class="nav-text">Common Use Cases</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#CIDR-Requirements"><span class="nav-number">3.</span> <span class="nav-text">CIDR Requirements</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#How-VPC-Peering-Works"><span class="nav-number">4.</span> <span class="nav-text">How VPC Peering Works</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Example-Architecture"><span class="nav-number">5.</span> <span class="nav-text">Example Architecture</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Cross-Account-Peering"><span class="nav-number">6.</span> <span class="nav-text">Cross-Account Peering</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#DNS-Resolution"><span class="nav-number">7.</span> <span class="nav-text">DNS Resolution</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Security-Configuration"><span class="nav-number">8.</span> <span class="nav-text">Security Configuration</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#VPC-Peering-Limitations"><span class="nav-number">9.</span> <span class="nav-text">VPC Peering Limitations</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Peering-Versus-AWS-Transit-Gateway"><span class="nav-number">10.</span> <span class="nav-text">Peering Versus AWS Transit Gateway</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Troubleshooting"><span class="nav-number">11.</span> <span class="nav-text">Troubleshooting</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Reference"><span class="nav-number">12.</span> <span class="nav-text">Reference</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author site-overview-item animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Xinghua Zhang</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap site-overview-item animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">283</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">27</span>
+        <span class="site-state-item-name">categories</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">34</span>
+        <span class="site-state-item-name">tags</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author site-overview-item animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/xinghua24" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;xinghua24" rel="noopener" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+  </div>
+
+
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="sidebar-dimmer"></div>
+
+
+    </header>
+
+    
+  <div class="back-to-top" role="button" aria-label="Back to top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
+    <link itemprop="mainEntityOfPage" href="http://example.com/AWS/AWS-VPC-Peering/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Xinghua Zhang">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Xing's Blog">
+      <meta itemprop="description" content="">
+    </span>
+    
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="AWS VPC Peering | Xing's Blog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          AWS VPC Peering
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+
+      <time title="Created: 2026-11-30 22:22:15" itemprop="dateCreated datePublished" datetime="2026-11-30T22:22:15-05:00">2026-11-30</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">In</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/AWS/" itemprop="url" rel="index"><span itemprop="name">AWS</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+        <p>Use AWS VPC peering to establish private connectivity between VPCs through the AWS network.</p>
+<span id="more"></span>
+
+<h1 id="What-Is-VPC-Peering"><a href="#What-Is-VPC-Peering" class="headerlink" title="What Is VPC Peering?"></a>What Is VPC Peering?</h1><p>A VPC peering connection is a private network connection between two VPCs. Instances in each VPC can communicate using private IPv4 or IPv6 addresses, traffic stays within the AWS network, and no internet gateway, NAT device, VPN connection, or public IP address is required.</p>
+<p>VPC peering supports VPCs in the same AWS Region or different Regions. It can also connect VPCs owned by the same AWS account or by different AWS accounts. A peering connection is not a transitive connection: if VPC A is peered with VPC B and VPC C, VPC B cannot use VPC A to reach VPC C.</p>
+<h1 id="Common-Use-Cases"><a href="#Common-Use-Cases" class="headerlink" title="Common Use Cases"></a>Common Use Cases</h1><ul>
+<li>Connect applications and databases in separate VPCs.</li>
+<li>Share a centralized service, such as DNS or monitoring, with other VPCs.</li>
+<li>Connect VPCs owned by different teams or business units.</li>
+<li>Move traffic between VPCs in different AWS Regions.</li>
+<li>Support VPC migrations by maintaining connectivity during a transition.</li>
+</ul>
+<h1 id="CIDR-Requirements"><a href="#CIDR-Requirements" class="headerlink" title="CIDR Requirements"></a>CIDR Requirements</h1><p>The IPv4 CIDR blocks of the two VPCs must not overlap. The same rule generally applies to IPv6 CIDR blocks, and AWS will reject a peering request when it detects incompatible or overlapping routing configurations.</p>
+<p>Before creating the connection, plan the CIDR ranges for all VPCs that may need to communicate. Overlapping ranges can make routes ambiguous and prevent a peering connection from working reliably.</p>
+<h1 id="How-VPC-Peering-Works"><a href="#How-VPC-Peering-Works" class="headerlink" title="How VPC Peering Works"></a>How VPC Peering Works</h1><p>Creating a peering connection requires the following steps:</p>
+<ol>
+<li>Send a peering request from the requester VPC.</li>
+<li>Accept the request from the accepter VPC.</li>
+<li>Add a route in each VPC’s route table.</li>
+<li>Update security groups, network ACLs, and route-table configurations.</li>
+<li>Test private connectivity from both sides.</li>
+</ol>
+<p>The route in VPC A should target VPC B’s CIDR block through the peering connection. The route in VPC B should target VPC A’s CIDR block through the same connection.</p>
+<p>The following example adds routes in the AWS CLI:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># Route traffic for VPC B&#x27;s CIDR through the peering connection</span></span><br><span class="line">aws ec2 create-route \</span><br><span class="line">  --route-table-id rtb-requester \</span><br><span class="line">  --destination-cidr-block 10.20.0.0/16 \</span><br><span class="line">  --vpc-peering-connection-id pcx-0123456789abcdef0</span><br><span class="line"></span><br><span class="line"><span class="comment"># Route traffic for VPC A&#x27;s CIDR through the peering connection</span></span><br><span class="line">aws ec2 create-route \</span><br><span class="line">  --route-table-id rtb-accepter \</span><br><span class="line">  --destination-cidr-block 10.10.0.0/16 \</span><br><span class="line">  --vpc-peering-connection-id pcx-0123456789abcdef0</span><br></pre></td></tr></table></figure>
+
+<p>Both route tables must be used by the relevant subnets. Adding the peering route to only one route table will leave that subnet unable to send traffic.</p>
+<h1 id="Example-Architecture"><a href="#Example-Architecture" class="headerlink" title="Example Architecture"></a>Example Architecture</h1><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">VPC A: 10.10.0.0/16                 VPC B: 10.20.0.0/16</span><br><span class="line">+-------------------------+         +-------------------------+</span><br><span class="line">| App subnet              |         | Database subnet         |</span><br><span class="line">| 10.10.1.10              |         | 10.20.1.20              |</span><br><span class="line">|                         |         |                         |</span><br><span class="line">| Route: 10.20.0.0/16 ---&gt; pcx-... &lt;--- 10.10.0.0/16 :Route |</span><br><span class="line">+-------------------------+         +-------------------------+</span><br><span class="line">          &lt;------------- AWS private network ------------&gt;</span><br></pre></td></tr></table></figure>
+
+<h1 id="Cross-Account-Peering"><a href="#Cross-Account-Peering" class="headerlink" title="Cross-Account Peering"></a>Cross-Account Peering</h1><p>For cross-account peering, the requester sends the request and the owner of the accepter VPC accepts it. The accepter account is not required to share IAM permissions beyond the permission needed to accept and manage the peering connection.</p>
+<p>After the connection is active, both accounts must add routes and update their security rules. Resource-based or identity-based IAM policies do not replace network security controls; they only control which AWS API operations users and roles can perform.</p>
+<h1 id="DNS-Resolution"><a href="#DNS-Resolution" class="headerlink" title="DNS Resolution"></a>DNS Resolution</h1><p>By default, private DNS hostnames of instances in a VPC are not resolved to private IP addresses for instances in the peered VPC. You can enable the following DNS options on each side as needed:</p>
+<ul>
+<li><code>enableDnsHostnames</code> for instances to receive DNS hostnames.</li>
+<li><code>enableDnsSupport</code> for DNS resolution within the VPC.</li>
+<li>Peering connection DNS options to resolve public or private hostnames across the peering connection.</li>
+</ul>
+<p>DNS behavior varies when Route 53 Resolver endpoints or private hosted zones are involved. Verify DNS resolution with a private IP address and a private DNS name before assuming the network path is correct.</p>
+<h1 id="Security-Configuration"><a href="#Security-Configuration" class="headerlink" title="Security Configuration"></a>Security Configuration</h1><p>A VPC peering connection does not add traffic encryption beyond the normal AWS network. It does not override security group or network ACL rules.</p>
+<p>For least-privilege access:</p>
+<ul>
+<li>Add only the required source CIDR in security group rules.</li>
+<li>Prefer security groups as sources when the peering relationship and AWS configuration support it.</li>
+<li>Restrict network ACL rules to the required protocols and ports.</li>
+<li>Avoid opening an entire VPC CIDR block if only one application tier needs access.</li>
+<li>Keep routes intentionally scoped to the destination networks.</li>
+</ul>
+<h1 id="VPC-Peering-Limitations"><a href="#VPC-Peering-Limitations" class="headerlink" title="VPC Peering Limitations"></a>VPC Peering Limitations</h1><p>VPC peering has no transitive routing. For example, traffic cannot move from VPC B to VPC C through VPC A merely because both VPCs are peered with VPC A.</p>
+<p>Other common limitations include:</p>
+<ul>
+<li>VPC CIDR blocks cannot overlap.</li>
+<li>Peered VPCs cannot share some AWS service endpoints unless the endpoint and service configuration explicitly support the route.</li>
+<li>A single VPC cannot have two peering connections that cause conflicting routes for overlapping destination CIDRs.</li>
+<li>Edge-to-edge routing is not supported for routes through an internet gateway, NAT gateway, VPN connection, Direct Connect gateway, or transit gateway in the other VPC.</li>
+<li>Every resource, DNS setting, route, and security rule must be checked when troubleshooting.</li>
+</ul>
+<h1 id="Peering-Versus-AWS-Transit-Gateway"><a href="#Peering-Versus-AWS-Transit-Gateway" class="headerlink" title="Peering Versus AWS Transit Gateway"></a>Peering Versus AWS Transit Gateway</h1><p>VPC peering is appropriate for a small number of VPC-to-VPC connections. It provides a direct private path and can be simpler to manage for isolated workloads.</p>
+<p>AWS Transit Gateway is usually better when many VPCs need to communicate or when on-premises networks and several VPCs share a centrally managed routing hub. Transit Gateway supports a transitive, hub-and-spoke design, while VPC peering creates direct connections between pairs of VPCs.</p>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>VPC Peering</th>
+<th>AWS Transit Gateway</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Direct private connection</td>
+<td>Yes</td>
+<td>Yes, through a transit hub</td>
+</tr>
+<tr>
+<td>Transitive routing</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Suitable for many VPCs</td>
+<td>Becomes complex</td>
+<td>Generally easier</td>
+</tr>
+<tr>
+<td>Central routing policy</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Cross-Region support</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+</tbody></table>
+<h1 id="Troubleshooting"><a href="#Troubleshooting" class="headerlink" title="Troubleshooting"></a>Troubleshooting</h1><p>If connectivity fails, work through these checks:</p>
+<ol>
+<li>Confirm the peering connection is in the <code>active</code> state.</li>
+<li>Confirm both route tables contain the correct destination and peering connection ID.</li>
+<li>Confirm the route-table is associated with the source and destination subnets.</li>
+<li>Confirm security groups allow traffic from the remote private CIDR or security group.</li>
+<li>Confirm network ACLs allow inbound and outbound traffic.</li>
+<li>Confirm the destination service is listening on the expected port.</li>
+<li>Verify that no overlapping CIDR block or competing route exists.</li>
+<li>For cross-Region peering, confirm Region and resource settings.</li>
+</ol>
+<p>Useful AWS CLI checks include:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># Check the peering connection</span></span><br><span class="line">aws ec2 describe-vpc-peering-connections \</span><br><span class="line">  --vpc-peering-connection-ids pcx-0123456789abcdef0</span><br><span class="line"></span><br><span class="line"><span class="comment"># Check routes in a route table</span></span><br><span class="line">aws ec2 describe-route-tables \</span><br><span class="line">  --route-table-ids rtb-requester rtb-accepter</span><br></pre></td></tr></table></figure>
+
+<p>AWS Reachability Analyzer can also trace the network path between a source and destination network interface. For a quick connectivity test, use tools such as <code>curl</code>, <code>telnet</code>, or <code>nc</code> from a source instance.</p>
+<h1 id="Reference"><a href="#Reference" class="headerlink" title="Reference"></a>Reference</h1><ul>
+<li><a target="_blank" rel="noopener" href="https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html">AWS Documentation - What is VPC peering?</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.aws.amazon.com/vpc/latest/peering/create-vpc-peering.html">AWS Documentation - Create a VPC peering connection</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.aws.amazon.com/vpc/latest/peering/peering-configurations.html">AWS Documentation - VPC peering configurations</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.aws.amazon.com/vpc/latest/reachability/what-is-reachability-analyzer.html">AWS Documentation - Network Reachability Analyzer</a></li>
+</ul>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/AWS/" rel="tag"># AWS</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/AWS/AWS-VPC-Basics/" rel="prev" title="AWS VPC Basics">
+                  <i class="fa fa-chevron-left"></i> AWS VPC Basics
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+
+<div class="copyright">
+  &copy; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-coffee"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">Xinghua Zhang</span>
+</div>
+  <div class="powered-by">Powered by <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous"></script>
+<script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script>
+
+  
+<script src="https://cdn.jsdelivr.net/npm/hexo-generator-searchdb@1.4.0/dist/search.js" integrity="sha256-vXZMYLEqsROAXkEw93GGIvaB2ab+QW6w3+1ahD9nXXA=" crossorigin="anonymous"></script>
+<script src="/js/third-party/search/local-search.js"></script>
+
+
+
+
+
+  
+
+
+
+
+
+</body>
+</html>

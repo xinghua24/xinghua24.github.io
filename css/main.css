@@ -2738,7 +2738,7 @@ hr {
   vertical-align: middle;
 }
 .links-of-author a::before {
-  background: #1f8ea8;
+  background: #f7ff13;
   display: inline-block;
   margin-right: 3px;
   transform: translateY(-2px);
